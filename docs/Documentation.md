@@ -1,6 +1,6 @@
 # Documentation
 
-**minerva-thesis version 0.3.0**
+**minerva-thesis version 0.3.1 (in progress)**
 
 This documentation explains the functions of the package.
 In the code blocks the default values of the named arguments are shown.
@@ -12,7 +12,7 @@ In the code blocks the default values of the named arguments are shown.
 + [Title page and logos](#title-page-and-logos)
 + [Functions for an (extended) abstract](#functions-for-an-extended-abstract)
 + [Miscellaneous functions](#miscellaneous-functions)
-+ [Pre-defined variables](#predefined-variables)
++ [Pre-defined variables](#pre-defined-variables)
 
 
 ## Functions and variables for the main file
@@ -617,7 +617,7 @@ The locale (language and region) can be changed via the `change-locale` function
      `..args` is a series of labels and/or pairs of labels (arrays) of elements (of the same kind). A pair of labels refers to a range of elements and the references to the first and the last element are joined with a hyphen. If more than 2 labels are given in an array, only the first and the last ones are considered.  
      The supplement (plural form) is predefined for standard elements (in English and Dutch) and can be changed or added (for other locales) via the `terminology` argument of `thesis` or `extended-abstract`. For user-defined kinds of figures, the supplements (singular and plural) are defined via the [`figure-kinds`](#figure-kinds) argument.  If needed another supplement can be provided to the `ref-list` function. 
      
-     E.g., when `<fig1-1>`, `<fig1-4>`, `<fig1-7>`, `<fig1-9>` are the labels of figures 1.1, 1.4, 1.7 and 1.9(`figure` of kind `image`),
+     E.g., when `<fig1-1>`, `<fig1-4>`, `<fig1-7>`, `<fig1-9>` are the labels of figures 1.1, 1.4, 1.7 and 1.9 (`figure` of kind `image`),
      
         ref-list( <fig1-1>, (<fig1-4>, <fig1-7>), <fig1-9> )
 
@@ -648,13 +648,13 @@ The locale (language and region) can be changed via the `change-locale` function
       start-at-odd-page(weak: true)
   
   This function inserts a page break to the next odd page and suppresses page numbering and headers on possibly inserted empty pages.  
-  If `weak` is `true` (= the default), no page will be inserted if the current page is blank.
+  If `weak` is `true` (= the default), no page will be inserted if the current page is an odd page and blank.
   
 - `double-blank-page` 
   
       double-blank-page
       
-  This variable inserts a double blank page (using `start-at-odd-page` and `hide-page-number`).
+  This variable inserts a double blank page.
 
 ## Pre-defined variables
 

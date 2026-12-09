@@ -5,7 +5,6 @@
 #import "settings.typ": *
 #import "utils.typ": *
 
-
 // dictionary keys produced by split-pattern and named arguments of compose-pattern and add-chapter-number (except loc) should be the same
 
 #let split-pattern(pattern) = {
@@ -32,7 +31,6 @@
   prefix + numbering + suffix
 }
 
-
 #let get-el-suppl(terms, el, case: 0, default: auto) = {
   let the-term = terms.at(el, default: (:)).at("supplement", default: default)
   if type(the-term) == array { the-term.at(case, default: default) } else if (
@@ -46,7 +44,6 @@
     case == 0
   ) { the-term } else { default }
 }
-
 
 #let add-chapter-number(
   numbering: default-numbering,
@@ -71,8 +68,6 @@
   } else { the-number + "no chapter" }
   prefix + new-number + suffix
 }
-
-// TODO overal nagaan of show text: convert-text-arg(...) niet moet vervangen worden door show: convert-text-arg(...) of de functie convert-text-arg(...) manueel toepassen op stukken content // anders wordt bijv. math niet goed aangepast (geschaald)
 
 #let convert-text-arg(targ, default: none) = {
   let the-fnctn = if type(targ) == dictionary { text.with(..targ) } else if (
@@ -310,8 +305,8 @@
 
   let the-numbering = if numbering == auto {
     // if only numbering functions (**) :
-    //       the-figure-settings.numbering-function.with(numbering: the-figure-settings.figure-numbering.at(the-kind, default: the-figure-settings.figure-numbering.rest ) )
-    //  else
+    // the-figure-settings.numbering-function.with(numbering: the-figure-settings.figure-numbering.at(the-kind, default: the-figure-settings.figure-numbering.rest ) )
+    // else
     if type(the-figure-settings.numbering-function) == function {
       the-figure-settings.numbering-function.with(..the-fig-numbering)
     } else { compose-pattern(..the-fig-numbering) }
@@ -481,15 +476,12 @@
   the-args
 }
 
-
 #let compose-locale(language, region: auto)={
   let the-region=if region==auto {default-region.at(language, default: none)} else {region}
   lower(language)+if the-region!=none {locale-sep+upper(the-region)}
 }
 
-#let locales=state("locales",(m: compose-locale(default-language))) // must be initialised, otherwise problems with getting current locale
-// #let locales=state("locales",(m: "nl-BE"))
-// #let locales=state("locales",(:))
+#let locales = state("locales", (m: compose-locale(default-language))) // must be initialised, otherwise problems with getting current locale
 
 #let current-locale()={locales.get().at(store.get(), default: none)}
 
@@ -507,20 +499,16 @@
 }
 
 #let split-locale(locale, region: auto)={
-  let the-locale=(if type(locale)==str {locale}  else {current-locale()})
+  let the-locale=(if type(locale)==str {locale} else {current-locale()})
   if the-locale!=none {
     the-locale=the-locale.split(locale-sep)
     let language=the-locale.at(0)
-    let region=if the-locale.len()>1 {the-locale.at(1)} else { if region==auto  {default-region.at(language, default: none)} else {region}  }
-    (language: language,  region: region, locale: compose-locale(language, region: region))
-  } /*else {
-    split-locale(locales.get().at("m")) // if current-locale() is not found, then the default locale (m)
-  }*/
+    let region=if the-locale.len()>1 {the-locale.at(1)} else { if region==auto {default-region.at(language, default: none)} else {region} }
+    (language: language, region: region, locale: compose-locale(language, region: region))
+  }
 }
 
-
 #let localise(item, locale: auto, final: true)={
-//   let not-found=(found:false)
   let is-locale(dict)={
     let is-loc=dict.len()>0
     for key in dict.keys() {
@@ -529,7 +517,6 @@
     is-loc
   }
 
-
   let the-locale=split-locale(locale)
   let localised= if type(item)==dictionary {
     if is-locale(item) {
@@ -537,12 +524,12 @@
         localise(item.at(the-locale.locale), locale: the-locale.locale, final: false )
       } else if the-locale.region!=none and the-locale.language in item {
         localise(item.at(the-locale.language), locale: the-locale.locale, final: false)
-      } else { (found:false) }
+      } else { (found: false) }
     } else {
       let dict=(:)
       for (key,value) in item {
         value=localise(value, locale: the-locale.locale, final: false)
-        if value.found  {dict.insert(key,value.value)}
+        if value.found {dict.insert(key,value.value)}
       }
       (found: true, value: dict)
     }
@@ -553,7 +540,6 @@
   }
   if final {if localised.found {localised.value} else {none}} else {localised}
 }
-
 
 #let set-figures(
   base-font: none,
@@ -593,9 +579,7 @@
     figure-numbering,
     default: default-numbering,
   )
-  //  ** convert numbering pattern to function =>  only numbering functions :
-  //   let the-numbering-function=if type(numbering-function)==function {numbering-function} else {(..num, numbering: none, loc: none)=>std.numbering(numbering,..num)}
-  //   let the-numbering-function=if type(numbering-function)==function {numbering-function} else {(..num, numbering: none)=>std.numbering(numbering,..num)
+  // ** convert numbering pattern to function => only numbering functions :
   let the-separator = the-convert-figure-arg(separator, default: (
     numbering: default-separator,
   )) // there is only one separator for any kind of figures and equations, but let's treat it like the other arguments
@@ -643,8 +627,8 @@
   figure-settings.update(
     it => {
       it.insert(store, (
-        //         base-font: base-font,
-        //         base-font-size: base-font-size,
+        // base-font: base-font,
+        // base-font-size: base-font-size,
         figure-kinds: figure-kinds,
         figure-text: the-figure-text,
         figure-fill: the-convert-figure-arg(
@@ -659,7 +643,7 @@
         figure-numbering: the-figure-numbering,
         separator: the-separator,
         // if only numbering functions (**) :
-        //         numbering-function: the-numbering-function,
+        // numbering-function: the-numbering-function,
         // else:
         numbering-function: numbering-function,
         caption-position: the-caption-position,
@@ -715,7 +699,7 @@
     },
   )
   // if only numbering functions (**) :
-  //   set figure(numbering: the-numbering-function.with(numbering: the-figure-numbering.remove("rest", default: default-numbering)))
+  // set figure(numbering: the-numbering-function.with(numbering: the-figure-numbering.remove("rest", default: default-numbering)))
   // else:
   set figure(numbering: if type(numbering-function) == function {
     numbering-function.with(
@@ -784,12 +768,10 @@
   body
 }
 
-
-
 #let set-equations(
   math-font: auto,
   math-font-size: auto,
-  //       base-font-size: none,
+  // base-font-size: none,
   equation-numbering: auto,
   numbering-function: none,
   equation-left-margin: auto,
@@ -848,8 +830,6 @@
 ) = body => {
   let the-term
 
-  let terminology = terminology
-
   the-term = get-el-suppl(terminology, "figure-image")
   show figure.where(kind: image): set figure(supplement: the-term) if (
     the-term != auto
@@ -902,7 +882,7 @@
   page-number-on-page.update(false)
 }
 
-#let hide-page-header ={
+#let hide-page-header = {
   header-on-page.update(false)
 }
 
@@ -910,7 +890,7 @@
   show-header.update(switch)
 }
 
-#let show-page-numbers(switch)={  // both on the page itself and in the ToC
+#let show-page-numbers(switch)={ // both on the page itself and in the ToC
   show-page-number.update(switch)
 }
 
@@ -921,10 +901,11 @@
   page-number-on-page.update(true)
 }
 
-#let double-blank-page={
-  start-at-odd-page(weak:false)
-  hide-page-number
-  start-at-odd-page(weak:false)
+#let double-blank-page = context{
+  content-switch.update(false)
+  pagebreak(to:"odd")
+  pagebreak(to:"even")
+  content-switch.update(content-switch.get())
 }
 
 #let part-number = counter("part")
@@ -958,7 +939,6 @@
   if not page-number {show-page-numbers(true)}
   part-heading.update(false)
 }
-
 
 #let thesis(
   authors: none,
@@ -1026,9 +1006,7 @@
   store.update(the-store)
 
   let locale = split-locale(language, region: region)
-//   set-locale(locale.locale, store: the-store)
-
-
+// set-locale(locale.locale, store: the-store)
 
   let the-localise = localise.with(locale: locale.locale)
   let the-terminology = the-localise(default-terminology)
@@ -1041,23 +1019,23 @@
   }
 
   // update the terminology, possibly for different languages for use in title-page, abstract or in change-locale, original value = default-values
-  // the dictionaries should have the same format with respect to localisation as the original  terminology-defaults, eg.
-  //   math-equation: (
-  //     supplement: (
-  //       en: ("Equation","Equations"),
-  //       nl: ("Vergelijking","Vergelijkingen")
-  //     ),
-  //     outline-title: (
-  //       en: "List of Equations",
-  //       nl: "Lijst van vergelijkingen"
-  //     )
-  //   )
-  //   don't merge this with:
-  //   math-equation: (
-  //     nl: (supplement: ("Formule","Formules"),
-  //          outline-title: "List of Equiations"
-  //     )
-  //   )
+  // the dictionaries should have the same format with respect to localisation as the original terminology-defaults, eg.
+  // math-equation: (
+  // supplement: (
+  // en: ("Equation","Equations"),
+  // nl: ("Vergelijking","Vergelijkingen")
+  // ),
+  // outline-title: (
+  // en: "List of Equations",
+  // nl: "Lijst van vergelijkingen"
+  // )
+  // )
+  // don't merge this with:
+  // math-equation: (
+  // nl: (supplement: ("Formule","Formules"),
+  // outline-title: "List of Equiations"
+  // )
+  // )
 
   terminology-defaults.update(it => merge-dictionaries(it, merge-dictionaries(
     terminology,
@@ -1108,10 +1086,10 @@
   set text(font: font) if font != auto
   set text(size: font-size) if type(font-size) == length
 
-//   set text(
-//     lang: locale.language,
-//     region: locale.region,
-//   )
+// set text(
+// lang: locale.language,
+// region: locale.region,
+// )
 
   set par(justify: true)
   set list(indent: 0.5em)
@@ -1128,11 +1106,11 @@
   }
 
 // Controle van het tonen van paginanummers en headers bij een pagebreak via boolean state ("switch") content-switch
-// paginanummer en headers worden geregeld via  page-number-on-page en header-on-page
-// content-switch  wordt ingesteld in start-at-odd-page()
+// paginanummer en headers worden geregeld via page-number-on-page en header-on-page
+// content-switch wordt ingesteld in start-at-odd-page()
 // Bij een pagebreak() met daarop volgend een state-update, wordt de state-update maar uitgevoerd op de nieuwe pagina, dus nadat de header op die pagina al is gezet. In de header van die pagina zijn de vroegere state nog actief.
-// start-at-odd-page()  zet content-switch false van de huidige pagina tot en met de header van de eerstvolgende oneven pagina
-// In de footer van huidige en evt. de ingevoegde even pagina wordt  page-number-on-page en header-on-page op false gezet zodat op de volgende pagina geen paginanummer en header worden gezet. Op de eerstvolgende oneven pagina wordt page-number-on-page wel terug aangezet.
+// start-at-odd-page() zet content-switch false van de huidige pagina tot en met de header van de eerstvolgende oneven pagina
+// In de footer van huidige en evt. de ingevoegde even pagina wordt page-number-on-page en header-on-page op false gezet zodat op de volgende pagina geen paginanummer en header worden gezet. Op de eerstvolgende oneven pagina wordt page-number-on-page wel terug aangezet.
 // Om header en paginanummer beide terug aan te zetten op eerstvolgende oneven pagina, de content-switch weer aanzetten in de footer (nu als comment hieronder)
 
   set page(
@@ -1149,14 +1127,13 @@
         let the-align
         let the-level
         let highest(level) = {
-//        let the-hydra = hydra(book: true, skip-starting: false, level)
           let the-hydra=hydra(
-            book:true,
+            book: true,
             skip-starting: false,
             display: (ctx,cand) => {
-                if cand.at("numbering", default:none) != none {
+                if cand.at("numbering", default: none) != none {
                   show: convert-text-arg(header-prefix-text)
-                  if level==1 and the-chapter-show() and cand.at("supplement", default:none) != none  {
+                  if level==1 and the-chapter-show() and cand.at("supplement", default: none) != none {
                     cand.at("supplement")
                     [ ]
                   }
@@ -1182,12 +1159,12 @@
           the-level = the-levels.at("even", default: 1)
         }
         set par(leading: 0.5em)
-        //         show text: convert-text-arg(header-text)
+        // show text: convert-text-arg(header-text)
         align(the-align, block(
           width: 100%,
           stroke: (bottom: 0.5pt),
           inset: (bottom: 0.5em),
-//           convert-text-arg(header-text)(highest(the-level))
+// convert-text-arg(header-text)(highest(the-level))
           convert-text-arg(header-text)(
             if store.get().match(regex("^ea-")) != none {
               if type(header-title.get()) in (content,str) {header-title.get()}
@@ -1196,7 +1173,6 @@
             })
         ))
       }
-//       else { repr(content-switch.get())+[ ]+repr(header-on-page.get()) } // debug
       header-on-page.update(true) // The default (for the next page) is true.
     },
     footer: context {
@@ -1212,7 +1188,6 @@
       } else {
         page-number-on-page.update(true) // The default (for the next page) is true.
       }
-//       content-switch.update(true) // If page numbers and headers should be switched on again on first page after start-at-odd-page()
     },
   )
 
@@ -1234,7 +1209,7 @@
       it.supplement
       sym.space.nobreak
       it.counter.display(it.numbering)
-      //       it.separator // zou ook kunnen ingesteld worden met show figure.where(...): set figure(separator: ...) in setfigures()
+      // it.separator // zou ook kunnen ingesteld worden met show figure.where(...): set figure(separator: ...) in setfigures()
       settings.caption-separator.at(
         the-kind,
         default: settings.caption-separator.at("rest"),
@@ -1262,7 +1237,7 @@
       the-prefix + it.body
     }
 
-    // niet show text: ... want dan is table niet altijd goed (prefix wat hoger dan body van de caption)  (dit komt blijkbaar door het instellen van figure-text)
+    // niet show text: ... want dan is table niet altijd goed (prefix wat hoger dan body van de caption) (dit komt blijkbaar door het instellen van figure-text)
     show: settings.caption-text.at(
       the-kind,
       default: settings.caption-text.at("rest"),
@@ -1298,16 +1273,16 @@
         el-function = el.func()
       }
 
-      //       // als het supplement op none is gezet (met een set-rule voor math.equation (of voor andere??) ), is el.supplement=[] (en niet none)
-      //       // Het al dan niet toevoegen / verwijderen van haakjes wordt dus bepaald door [] of niet [] -> empty-supplement
-      //       // Toch haakjes weghalen bij leeg supplement kan door supplement op none of "" te zetten (= iets leegs, maar niet [])
-      //       // -> in dat geval wel de spatie na het lege supplement niet toeveogen (zie lijn onder (2))
+      // // als het supplement op none is gezet (met een set-rule voor math.equation (of voor andere??) ), is el.supplement=[] (en niet none)
+      // // Het al dan niet toevoegen / verwijderen van haakjes wordt dus bepaald door [] of niet [] -> empty-supplement
+      // // Toch haakjes weghalen bij leeg supplement kan door supplement op none of "" te zetten (= iets leegs, maar niet [])
+      // // -> in dat geval wel de spatie na het lege supplement niet toeveogen (zie lijn onder (2))
       //
-      //       // (1) haakjes behouden bij patroon met haakjes als supplement=[] is. (Haakjes worden door standaard ref indien nummering een patroon is verwijderd.)
-      //       // (2) functie gebruiken zonder haakjes voor refs. (bij functie met haakjes) als er een supplement is verschillend van []
-      //       // Alternatief: zie comments onder show/set-rules van math.equation
-      //       //  (1) laten zoals het hier is of patroon zonder haakjes nemen en haakjes altijd toevoegen bij het zetten van de vgl. (of iets anders)
-      //       //  (2) functie zonder haakjes gebruiken en er aan toevoegen bij het zetten van de vgl.
+      // // (1) haakjes behouden bij patroon met haakjes als supplement=[] is. (Haakjes worden door standaard ref indien nummering een patroon is verwijderd.)
+      // // (2) functie gebruiken zonder haakjes voor refs. (bij functie met haakjes) als er een supplement is verschillend van []
+      // // Alternatief: zie comments onder show/set-rules van math.equation
+      // // (1) laten zoals het hier is of patroon zonder haakjes nemen en haakjes altijd toevoegen bij het zetten van de vgl. (of iets anders)
+      // // (2) functie zonder haakjes gebruiken en er aan toevoegen bij het zetten van de vgl.
 
       let empty-supplement
 
@@ -1371,7 +1346,7 @@
               ),
           )
         } else if ref-store != target-store and it.supplement == auto {
-          // keep numbering, but change supplement (only if supplement is not  already given)
+          // keep numbering, but change supplement (only if supplement is not already given)
           ref(it.target, form: it.form, supplement: the-supplement)
         } else {
           it
@@ -1522,27 +1497,24 @@
     show: set-equations(
       math-font: math-font,
       math-font-size: math-font-size,
-      //       base-font-size: base-font-size,
+      // base-font-size: base-font-size,
       equation-numbering: equation-numbering,
       ..the-per-chapter-numbering,
       equation-left-margin: equation-left-margin,
       store: the-store,
     )
 
-    //  alternatief voor numbering function met haakjes (chapter-equation-parentheses):
-    //  numbering function zonder haakjes nemen maar haakjes toevoegen bij het zetten van de vgl.:
-    //    set math.equation(numbering: add-chapter-number.with ) if per-chapter-numbering
-    //    let add-parentheses(..num, numbering: none) = {
-    //       "(" + std.numbering(numbering, ..num) + ")"
-    //     }
-    //    show math.equation.where(block: true): it => {
-    //       let the-add-parentheses=add-parentheses.with(numbering:math.equation.numbering)
-    //       if type(it.numbering) == function and it.numbering != the-add-parentheses {
-    //         counter(math.equation).update(v => v - 1)
-    //         math.equation(block: true, numbering: the-add-parentheses , it.body)
-    //       } else { it }
-    //     }
-    // nog anders: altijd patronen/functies zonder haakjes nemen en dus altijd toevoegen bij het zetten van de vgl.  "type(it.numbering) == function and" hierboven dan weggelaten
+    // alternatief voor numbering function met haakjes (chapter-equation-parentheses):
+    // numbering function zonder haakjes nemen maar haakjes toevoegen bij het zetten van de vgl.:
+    // set math.equation(numbering: add-chapter-number.with ) if per-chapter-numbering
+    // "(" + std.numbering(numbering, ..num) + ")"
+    // }
+    // if type(it.numbering) == function and it.numbering != the-add-parentheses {
+    // counter(math.equation).update(v => v - 1)
+    // math.equation(block: true, numbering: the-add-parentheses , it.body)
+    // } else { it }
+    // }
+    // nog anders: altijd patronen/functies zonder haakjes nemen en dus altijd toevoegen bij het zetten van de vgl. "type(it.numbering) == function and" hierboven dan weggelaten
     // in ieder geval moet dan de show-rule van ref aangepast worden (en is dan eenvoudiger dan de huidige met numbering patronen/functies met haakjes )
 
     show heading: it => {
@@ -1575,7 +1547,7 @@
               default: "Part",
             )
             non-empty-term = the-term not in (none, [], "")
-            //             show text: convert-text-arg(part-number-text, default: (size: 4*base-font-size, fill: gray) )
+            // show text: convert-text-arg(part-number-text, default: (size: 4*base-font-size, fill: gray) )
             align(
               chapter-number-align,
               convert-text-arg(part-number-text, default: (
@@ -1584,7 +1556,7 @@
               ))(
                 if non-empty-term { capitalise(the-term) + sym.space }
                   + part-number.display(
-                    //               {if non-empty-term {split-pattern(part-num.get()).numbering} else {part-num.get() }}
+                    // {if non-empty-term {split-pattern(part-num.get()).numbering} else {part-num.get() }}
                     part-num.get(),
                   ),
               ),
@@ -1594,8 +1566,8 @@
           // ofwel met show: convert...
           // ofwel de functie convert-text-arg loslaten op it.body
           // anders staat bijv. math in it.body niet correct
-          //           show text: convert-text-arg(part-title-text, default: (size: 3.2*base-font-size, hyphenate: false) )
-          //           align(chapter-title-align, text(it.body))
+          // show text: convert-text-arg(part-title-text, default: (size: 3.2*base-font-size, hyphenate: false) )
+          // align(chapter-title-align, text(it.body))
           align(
             chapter-title-align,
             convert-text-arg(part-title-text, default: (
@@ -1614,7 +1586,7 @@
             let non-empty-term = (
               the-term not in (none, [], "") and the-chapter-show()
             )
-            //             show text: convert-text-arg(chapter-number-text, default: (size: 3.2*base-font-size, fill: gray) )
+            // show text: convert-text-arg(chapter-number-text, default: (size: 3.2*base-font-size, fill: gray) )
             align(
               chapter-number-align,
               convert-text-arg(chapter-number-text, default: (
@@ -1654,7 +1626,7 @@
 
     show outline.entry: it => {
       let pg-width = page-number-width.get()
-      //       set box(baseline: 100%)
+      // set box(baseline: 100%)
       let el = it.element
       let loc = el.location()
 
@@ -1679,12 +1651,12 @@
                 + [ ]
                 + if is-page-number-shown {
                   box(
-                    //                   baseline: 0%,
+                    // baseline: 0%,
                     width: 1fr,
                     if filled-outline.at(loc) {
                       set text(weight: "regular")
                       it.fill
-                      //  corresponds to repeat(text(weight: "regular")[.], gap: 0.15em), i.e. the default fill, if fill is not changed
+                      // corresponds to repeat(text(weight: "regular")[.], gap: 0.15em), i.e. the default fill, if fill is not changed
                     } else {
                       thefill
                     },
@@ -1695,9 +1667,9 @@
             it.indented(
               ..if firstlevelheading { (gap: 0pt) } else { (:) },
               if not firstlevelheading {
-                //                 box(
+                // box(
                 text(weight: "semibold", it.prefix())
-                //                 )
+                // )
               },
               box(par(
                 justify: true,
@@ -1717,7 +1689,7 @@
                   + {
                     if is-page-number-shown {
                       box(
-                        //                   baseline: 0%,
+                        // baseline: 0%,
                         width: 1fr,
                         thefill,
                       )
@@ -1754,9 +1726,7 @@
 
   }
 
-
 }
-
 
 #let ref-list(..args, supplement: auto) = {
   let labels = args.pos()
@@ -1876,8 +1846,7 @@
 
       let ref-supplement = if is-eq {
         if the-supplement in ([], none, "") { [] } else { none } // "else ..." is niet eigenlijk niet nodig door initiële waarde die al none is
-        // [] of niet [] bepaalt de haakjes rond vergelijkingen in show rule van ref  (bij set math.equation(supplement:none) wordt el.supplement=[] in ref )
-        // Als the-supplement leeg is moeten de haakjes blijven/toegevoegd worden (zoals in het geval van set math.equation(supplement:none)  ), dus [] doorgeven.
+        // Als the-supplement leeg is moeten de haakjes blijven/toegevoegd worden (zoals in het geval van set math.equation(supplement: none) ), dus [] doorgeven.
         // Als the-supplement niet leeg is moet ref geen supplement toevoegen maar moeten de haakjes toch weg. Dus iets "leeg" meegeven, maar niet [], bijv. none.
       } else { none }
 
@@ -1923,8 +1892,6 @@
   )
 }
 
-
-
 #let list-of-figure-kind(kind) = context {
   let the-kind = (
     "figure-" + if type(kind) == function { str(repr(kind)) } else { kind }
@@ -1967,6 +1934,7 @@
 
   start-at-odd-page()
   set page(numbering: "i")
+  counter(page).update(1)
 
   set heading(numbering: none)
   show-heading.update(show-headings)
@@ -1974,7 +1942,6 @@
   chapter-type.update(none)
 
   show-header.update(show-headers)
-
   body
 }
 
@@ -2019,7 +1986,7 @@
 
   let n-app = query(
     selector(heading.where(
-      supplement: [#appendix-label], /*, numbering: appendix-num.get()*/
+      supplement: [#appendix-label],
     )).after(here()),
   ).len()
 
@@ -2105,7 +2072,6 @@
       + the-per-chapter-numbering
   )
 
-
   let the-store = "cl-" + if type(language)==str {language} else {repr(language)} + "-" + if type(region)==str {region} else {repr(region)} + "-" + str((repr(body)+repr(terminology)+repr(figure-set)+repr(equation-set)+repr(per-chapter-numbering)).len())
 
   store.update(the-store)
@@ -2122,5 +2088,4 @@
   // still in the original context => previous store
   store.update(store.get())
 }
-
 

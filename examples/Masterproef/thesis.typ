@@ -1,4 +1,4 @@
-#import "@preview/minerva-thesis:0.3.0": *
+#import "@local/minerva-thesis:0.3.1": *
 
 #show: thesis.with(
   authors: ("Student 1", "Student 2"),
@@ -60,6 +60,13 @@
 #show "et al.": [_et al._]
 
 // #set figure(placement: auto) // puts figures at the top or bottom of pages
+
+// Cover front side
+// #page(margin: 0pt,image("...",width:100%))
+
+// blank sheet
+// #double-blank-page
+
 
 #show: front-matter.with(show-headings: false)
 
@@ -133,7 +140,12 @@
 #bibliography("references.yaml")
 
 
+// blank sheet
+// #double-blank-page
 
+// Cover rear side
+// #pagebreak(to:"even", weak: false)
+// #page(margin: 0pt,image("...",width:100%))
 
 
 

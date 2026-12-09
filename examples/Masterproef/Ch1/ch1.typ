@@ -1,4 +1,4 @@
-#import "@preview/minerva-thesis:0.3.0": *
+#import "@local/minerva-thesis:0.3.1": *
 
 #import "../defs.typ": * // import your own definitions
 

@@ -1,4 +1,4 @@
-#import "@preview/minerva-thesis:0.3.0": *
+#import "@local/minerva-thesis:0.3.1": *
 
 #show: thesis.with(
   authors: ("Student 1", "Student 2"),
@@ -59,12 +59,18 @@
 
 // #set figure(placement: auto) // puts figures at the top or bottom of pages
 
-// The title-page function can only be used for Ghent University theses.
-// Install the UGent Panno Text font on your system for a Ghent University thesis and uncomment the "font: ..." line below.
-// Take care that the font name on your system is the same as the font argument below.
+// Cover front side
+// #page(margin: 0pt,image("...",width:100%))
+
+// blank sheet
+// #double-blank-page
 
 
 #show: front-matter.with(show-headings: false) 
+
+// The title-page function can only be used for Ghent University theses.
+// Install the UGent Panno Text font on your system for a Ghent University thesis and uncomment the "font: ..." line below.
+// Take care that the font name on your system is the same as the font argument below.
 
 #title-page( 
 //   font: "UGent Panno Text"  
@@ -146,5 +152,10 @@
 // #bibliography("references.bib")  
 #bibliography("references.yaml") 
 
+// blank sheet
+// #double-blank-page
 
+// Cover rear side
+// #pagebreak(to:"even", weak: false)
+// #page(margin: 0pt,image("...",width:100%))
 
