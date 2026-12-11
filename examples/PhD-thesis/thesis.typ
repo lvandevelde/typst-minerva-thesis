@@ -30,7 +30,7 @@
 // #set figure(placement: auto) // puts figures at the top or bottom of pages
 
 // Cover front side
-#page(margin: 0pt,image("img/cover-front.png",width:100%))
+#page(margin: 0pt,image("img/dummy-cover-160×240-mm-front.svg",width:100%))
 
 // blank sheet
 #double-blank-page
@@ -105,4 +105,4 @@
 
 // Cover rear side
 #pagebreak(to:"even", weak: false)
-#page(margin: 0pt,image("img/cover-rear.png",width:100%))
+#page(margin: 0pt,image("img/dummy-cover-160×240-mm-back.svg",width:100%))

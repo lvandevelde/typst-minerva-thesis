@@ -19,7 +19,7 @@
   ids: ([ISBN vvv-uu-zzzz-yyy-x], [NUR XXX], [Wettelijk depot: D/YYYY/aa.bbb/cc]), 
   //   font: "UGent Panno Text", 
   font-size: 10pt,
-  additional-logo: (image: image("../img/AnotherUniversity.svg"), height: 80%)
+  additional-logo: (image: image("../img/AnotherUniversity.svg"), height: 120%)
 )
 
 
